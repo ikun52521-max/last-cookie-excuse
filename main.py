@@ -18,6 +18,10 @@ def validate(line: str) -> None:
         raise ValueError(f"entry must be 1-120 characters, got {len(line)}")
     if "http" in line.lower() or "www." in line.lower():
         raise ValueError("entry must not contain links")
+    if line != line.strip() or "  " in line:
+        raise ValueError("entry must have clean spacing with no padding")
+    if not line[0].isupper() or not line.endswith("."):
+        raise ValueError("entry must read as one finished sentence")
 
 
 def main() -> int:
